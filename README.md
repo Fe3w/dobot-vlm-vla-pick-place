@@ -25,6 +25,16 @@ Top: overhead simulation camera. Bottom: free viewpoint. 2.5× speed.</em>
 
 ## How it works
 
+<p align="center">
+  <img src="docs/images/architecture.svg" width="92%" alt="Vision-Language-Action pipeline: decide with a vision-language model, check in simulation, run on the real arm">
+  <br><em>Architecture: the model decides what to pick and where to place it, geometry and Isaac Sim check the move, then the real arm runs it.</em>
+</p>
+
+<p align="center">
+  <img src="docs/images/isaac_sim_scene.jpg" width="70%" alt="The Dobot Magician scene in NVIDIA Isaac Sim">
+  <br><em>The Dobot Magician scene in NVIDIA Isaac Sim.</em>
+</p>
+
 1. **Capture.** The overhead camera image is captured and each object gets a numbered tag.
 2. **Ground the instruction.** A vision-language model reads the instruction against the tagged image and answers
    which object to pick, where to place it and what to avoid. It is not asked for coordinates.
@@ -34,6 +44,9 @@ Top: overhead simulation camera. Bottom: free viewpoint. 2.5× speed.</em>
    every obstacle.
 5. **Execute and check.** The arm picks, carries and places, and the final position is checked against the
    instruction.
+
+<details>
+<summary>Step-by-step sequence diagram</summary>
 
 ```mermaid
 %%{init: {"sequence": {"mirrorActors": false, "messageMargin": 40, "noteMargin": 12, "useMaxWidth": false}}}%%
@@ -63,6 +76,8 @@ sequenceDiagram
         P->>D: Same path on the real arm, after a re-scan
     end
 ```
+
+</details>
 
 More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
