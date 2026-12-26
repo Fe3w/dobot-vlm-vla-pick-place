@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 2140" width="420" height="2140" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title id="t">From a sentence to a checked move of the robot arm</title>
+<desc id="d">A typed task and a camera image with numbered tags go to a vision-language model, which names the object, the place and what to avoid. The answer is compared with the words of the task. Depth rays give 3D points, a planner finds a path around obstacles, and NVIDIA Isaac Sim runs and checks it. For the real arm, a phone camera mirrors the table into the simulation, the table is scanned again, and the checked path goes to the Dobot Magician over USB.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#b6bcc6"/></marker><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#f3f4f6"/></marker></defs>
+<rect width="420" height="2140" fill="#121315"/>
+<text x="24" y="40" font-size="21" font-weight="700" fill="#f3f4f6">From a sentence to a checked move</text>
+<text x="24" y="66" font-size="21" font-weight="700" fill="#f3f4f6">of the robot arm</text>
+<text x="24" y="91" font-size="17" fill="#b6bcc6">The model only chooses objects. Geometry finds</text>
+<text x="24" y="113" font-size="17" fill="#b6bcc6">the points, and the simulation tests the path first</text>
+<polyline points="80,258 80,296" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="80,411 80,449" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="80,551 80,589" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="80,704 80,742" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="80,866 80,904" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="80,1000 80,1038" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="80,1132 80,1170" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="80,1294 80,1332" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="80,1426 80,1480" fill="none" stroke="#f3f4f6" stroke-width="3" marker-end="url(#m)"/>
+<path d="M28.0 166H392.0Q400.0 166 400.0 174V250Q400.0 258 392.0 258H28.0Q20.0 258 20.0 250V174Q20.0 166 28.0 166Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="34" y="196.76" font-size="20" font-weight="700" fill="#f3f4f6">Your task</text>
+<text x="34" y="218.54" font-size="16.5" fill="#b6bcc6">plain English</text>
+<text x="34" y="239.54" font-size="17" fill="#f3f4f6">“Put the green cube next to the cylinder”</text>
+<path d="M28.0 298H392.0Q400.0 298 400.0 306V403Q400.0 411 392.0 411H28.0Q20.0 411 20.0 403V306Q20.0 298 28.0 298Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="34" y="328.76" font-size="20" font-weight="700" fill="#f3f4f6">Scene image</text>
+<text x="34" y="350.54" font-size="16.5" fill="#b6bcc6">Isaac Sim camera, or the real table through a</text>
+<text x="34" y="371.54" font-size="16.5" fill="#b6bcc6">phone</text>
+<text x="34" y="392.54" font-size="17" fill="#f3f4f6">Gives every object a numbered tag</text>
+<path d="M36.0 451H384.0L400.0 467V535L384.0 551H36.0L20.0 535V467Z" fill="#10292f" stroke="#5cc3dc" stroke-width="3"/>
+<text x="34" y="483.24" font-size="22" font-weight="700" fill="#f3f4f6">Vision-language model</text>
+<text x="34" y="505.54" font-size="16.5" fill="#b6bcc6">OpenAI-type API, Claude or a local model</text>
+<text x="34" y="526.54" font-size="17" fill="#f3f4f6">Names tags, no points</text>
+<text x="386" y="539" font-size="15" font-weight="700" fill="#5cc3dc" text-anchor="end">AI</text>
+<circle cx="378.0" cy="453" r="13" fill="#f3f4f6" stroke="#121315" stroke-width="2"/><text x="378" y="458.5" font-size="16" font-weight="700" fill="#121315" text-anchor="middle">2</text>
+<path d="M46.0 591H374.0L400.0 647.5L374.0 704H46.0L20.0 647.5Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="50" y="621.76" font-size="20" font-weight="700" fill="#f3f4f6">Fits the task?</text>
+<text x="50" y="643.54" font-size="16.5" fill="#b6bcc6">Python</text>
+<text x="50" y="664.54" font-size="17" fill="#f3f4f6">Compares it with your words or a second</text>
+<text x="50" y="685.54" font-size="17" fill="#f3f4f6">model</text>
+<path d="M28.0 774H392.0Q400.0 774 400.0 782V858Q400.0 866 392.0 866H28.0Q20.0 866 20.0 858V782Q20.0 774 28.0 774Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="34" y="804.76" font-size="20" font-weight="700" fill="#f3f4f6">Depth rays</text>
+<text x="34" y="826.54" font-size="16.5" fill="#b6bcc6">camera model, PhysX</text>
+<text x="34" y="847.54" font-size="17" fill="#f3f4f6">Turn tags into 3D points</text>
+<path d="M28.0 906H392.0Q400.0 906 400.0 914V992Q400.0 1000 392.0 1000H28.0Q20.0 1000 20.0 992V914Q20.0 906 28.0 906Z" fill="#10292f" stroke="#5cc3dc" stroke-width="3"/>
+<text x="34" y="938.24" font-size="22" font-weight="700" fill="#f3f4f6">Path planner</text>
+<text x="34" y="960.54" font-size="16.5" fill="#b6bcc6">inverse kinematics, polar grid</text>
+<text x="34" y="981.54" font-size="17" fill="#f3f4f6">Finds a way around every obstacle</text>
+<path d="M28.0 1040H392.0Q400.0 1040 400.0 1048V1124Q400.0 1132 392.0 1132H28.0Q20.0 1132 20.0 1124V1048Q20.0 1040 28.0 1040Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="34" y="1070.76" font-size="20" font-weight="700" fill="#f3f4f6">Simulated run</text>
+<text x="34" y="1092.54" font-size="16.5" fill="#b6bcc6">NVIDIA Isaac Sim 6.0</text>
+<text x="34" y="1113.54" font-size="17" fill="#f3f4f6">Moves, then checks where the object is</text>
+<circle cx="378.0" cy="1042" r="13" fill="#f3f4f6" stroke="#121315" stroke-width="2"/><text x="378" y="1047.5" font-size="16" font-weight="700" fill="#121315" text-anchor="middle">3</text>
+<path d="M46.0 1202H374.0L400.0 1248.0L374.0 1294H46.0L20.0 1248.0Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="50" y="1232.76" font-size="20" font-weight="700" fill="#f3f4f6">Nothing moved?</text>
+<text x="50" y="1254.54" font-size="16.5" fill="#b6bcc6">second photo, phone camera</text>
+<text x="50" y="1275.54" font-size="17" fill="#f3f4f6">Refuses if the table changed</text>
+<circle cx="378.0" cy="1204" r="13" fill="#f3f4f6" stroke="#121315" stroke-width="2"/><text x="378" y="1209.5" font-size="16" font-weight="700" fill="#121315" text-anchor="middle">4</text>
+<path d="M28.0 1334H392.0Q400.0 1334 400.0 1342V1418Q400.0 1426 392.0 1426H28.0Q20.0 1426 20.0 1418V1342Q20.0 1334 28.0 1334Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="34" y="1364.76" font-size="20" font-weight="700" fill="#f3f4f6">Robot bridge</text>
+<text x="34" y="1386.54" font-size="16.5" fill="#b6bcc6">Python</text>
+<text x="34" y="1407.54" font-size="17" fill="#f3f4f6">Queues moves and suction</text>
+<circle cx="378.0" cy="1336" r="13" fill="#f3f4f6" stroke="#121315" stroke-width="2"/><text x="378" y="1341.5" font-size="16" font-weight="700" fill="#121315" text-anchor="middle">1</text>
+<path d="M28.0 1482H392.0Q400.0 1482 400.0 1490V1566Q400.0 1574 392.0 1574H28.0Q20.0 1574 20.0 1566V1490Q20.0 1482 28.0 1482Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="34" y="1512.76" font-size="20" font-weight="700" fill="#f3f4f6">Dobot Magician</text>
+<text x="34" y="1534.54" font-size="16.5" fill="#b6bcc6">robot arm, suction cup</text>
+<text x="34" y="1555.54" font-size="17" fill="#f3f4f6">Repeats the tested path</text>
+<text x="20" y="150" font-size="17" font-weight="700" fill="#f3f4f6">Decide</text>
+<text x="93" y="283.5" font-size="17" font-weight="700" fill="#f3f4f6">1. words</text>
+<text x="93" y="436.5" font-size="17" font-weight="700" fill="#f3f4f6">2. image</text>
+<text x="93" y="576.5" font-size="17" font-weight="700" fill="#f3f4f6">3. tags</text>
+<text x="93" y="729.5" font-size="17" font-weight="700" fill="#f3f4f6">4. choice</text>
+<text x="20" y="758" font-size="17" font-weight="700" fill="#f3f4f6">Plan and test in simulation</text>
+<text x="93" y="891.5" font-size="17" font-weight="700" fill="#f3f4f6">5. points</text>
+<text x="93" y="1025.5" font-size="17" font-weight="700" fill="#f3f4f6">6. path</text>
+<text x="93" y="1157.5" font-size="17" font-weight="700" fill="#f3f4f6">7. tested path</text>
+<text x="20" y="1186" font-size="17" font-weight="700" fill="#f3f4f6">Real table · interface to the arm</text>
+<text x="93" y="1319.5" font-size="17" font-weight="700" fill="#f3f4f6">8. go</text>
+<text x="93" y="1450" font-size="17" font-weight="700" fill="#f3f4f6">9. moves</text>
+<text x="93" y="1470" font-size="16" fill="#b6bcc6">USB</text>
+<rect x="24" y="1596" width="26" height="18" rx="3" fill="#10292f" stroke="#5cc3dc" stroke-width="3"/>
+<text x="58" y="1610" font-size="16.5" fill="#b6bcc6">Coloured border: core component</text>
+<path d="M30 1624H44L50 1630V1636L44 1642H30L24 1636V1630Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="58" y="1638" font-size="16.5" fill="#b6bcc6">AI model</text>
+<path d="M156.11570312499998 1624H168.11570312499998L175.11570312499998 1633L168.11570312499998 1642H156.11570312499998L149.11570312499998 1633Z" fill="#1c1e22" stroke="#8b93a1" stroke-width="1.4"/>
+<text x="183.116" y="1638" font-size="16.5" fill="#b6bcc6">Check</text>
+<rect x="24" y="1653" width="26" height="16" rx="3" fill="#121315" stroke="#8b93a1" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="58" y="1666" font-size="16.5" fill="#b6bcc6">Dashed: made by others</text>
+<circle cx="37" cy="1689" r="11" fill="#f3f4f6"/><text x="37" y="1694" font-size="14" font-weight="700" fill="#121315" text-anchor="middle">1</text>
+<text x="58" y="1694" font-size="16.5" fill="#b6bcc6">Scaling bottleneck, explained below</text>
+<path d="M24 1717H50" stroke="#f3f4f6" stroke-width="3"/>
+<text x="58" y="1722" font-size="16.5" fill="#b6bcc6">Thick line: main path</text>
+<circle cx="37" cy="1751" r="11" fill="#f3f4f6"/><text x="37" y="1756" font-size="14" font-weight="700" fill="#121315" text-anchor="middle">1</text>
+<text x="58" y="1756" font-size="17" fill="#f3f4f6">Safety: must not depend on the network.</text>
+<text x="58" y="1778" font-size="17" fill="#f3f4f6">Speed limits, reach limits and the</text>
+<text x="58" y="1800" font-size="17" fill="#f3f4f6">emergency stop would stay on each arm’s</text>
+<text x="58" y="1822" font-size="17" fill="#f3f4f6">own controller.</text>
+<circle cx="37" cy="1847" r="11" fill="#f3f4f6"/><text x="37" y="1852" font-size="14" font-weight="700" fill="#121315" text-anchor="middle">2</text>
+<text x="58" y="1852" font-size="17" fill="#f3f4f6">Model answer: one task at a time. Would</text>
+<text x="58" y="1874" font-size="17" fill="#f3f4f6">move to shared model servers that answer</text>
+<text x="58" y="1896" font-size="17" fill="#f3f4f6">several arms in batches.</text>
+<circle cx="37" cy="1921" r="11" fill="#f3f4f6"/><text x="37" y="1926" font-size="14" font-weight="700" fill="#121315" text-anchor="middle">3</text>
+<text x="58" y="1926" font-size="17" fill="#f3f4f6">Simulator check: every path runs in Isaac</text>
+<text x="58" y="1948" font-size="17" fill="#f3f4f6">Sim first, one scene at a time. Would run</text>
+<text x="58" y="1970" font-size="17" fill="#f3f4f6">many scenes in parallel, after a quick</text>
+<text x="58" y="1992" font-size="17" fill="#f3f4f6">geometry check.</text>
+<circle cx="37" cy="2017" r="11" fill="#f3f4f6"/><text x="37" y="2022" font-size="14" font-weight="700" fill="#121315" text-anchor="middle">4</text>
+<text x="58" y="2022" font-size="17" fill="#f3f4f6">Old pictures: the arm does not start if the</text>
+<text x="58" y="2044" font-size="17" fill="#f3f4f6">table changed since the plan. With shared</text>
+<text x="58" y="2066" font-size="17" fill="#f3f4f6">views, every scan would also need a time.</text>
+<text x="24" y="2096" font-size="16.5" fill="#b6bcc6">Scaling exercise: design review for many arms.</text>
+<text x="24" y="2118" font-size="16.5" fill="#b6bcc6">Nothing marked “would” is built.</text>
+</svg>

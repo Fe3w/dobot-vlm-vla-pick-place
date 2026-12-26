@@ -26,8 +26,8 @@ Top: overhead simulation camera. Bottom: free viewpoint. 2.5× speed.</em>
 ## How it works
 
 <p align="center">
-  <img src="docs/images/architecture.svg" width="92%" alt="Vision-Language-Action pipeline: decide with a vision-language model, check in simulation, run on the real arm">
-  <br><em>Architecture: the model decides what to pick and where to place it, geometry and Isaac Sim check the move, then the real arm runs it.</em>
+  <a href="docs/images/architecture.svg"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="docs/images/architecture-tall-dark.svg"><source media="(max-width: 700px)" srcset="docs/images/architecture-tall.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.svg"><img src="docs/images/architecture.svg" width="100%" alt="A typed task and a camera image with numbered tags go to a vision-language model, which names the object, the place and what to avoid. The answer is compared with the words of the task. Depth rays give 3D points, a planner finds a path around obstacles, and NVIDIA Isaac Sim runs and checks it. For the real arm, a phone camera mirrors the table into the simulation, the table is scanned again, and the checked path goes to the Dobot Magician over USB."></picture></a>
+  <br><em>Architecture: the model decides what to pick and where to place it, geometry and Isaac Sim check the move, then the path goes to the interface of the real arm.</em>
 </p>
 
 <p align="center">
@@ -115,6 +115,12 @@ located in robot millimetres</em></td>
 - **Simulation as the safety gate for the real arm.** The real table is mirrored into the simulation from a phone
   camera; only a path that passes there is sent to the physical Dobot.
 
+## Decision time
+
+**40 s → under 8 s per decision** (timed averages): distilled leading vision-language models into LoRA fine-tuned local
+Qwen models. The timed results use the author's own fine-tuned Qwen models; the setup below uses the standard model, so
+that anyone can run it.
+
 ## Status
 
 | Part | State |
@@ -123,7 +129,7 @@ located in robot millimetres</em></td>
 | VLM providers: OpenAI-compatible APIs, Claude API, Claude Code CLI, local models, no-model fallback | ✅ Implemented |
 | Phone-camera calibration, object detection, RGB "height map" view | ✅ Works with an Android phone (IP Webcam) |
 | Real Dobot driver, bridge, teleop, auto-park | ✅ Teleop and homing tested on the arm |
-| Real-robot replay of a simulated plan | 🧪 In testing |
+| Real-robot replay of a simulated plan | Implemented, not evaluated: results are from simulation |
 
 ## Getting started
 

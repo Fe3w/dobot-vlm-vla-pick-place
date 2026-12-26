@@ -1,63 +1,118 @@
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 486' width='960' height='486' role='img'>
-<title>Vision-Language-Action pipeline architecture</title><desc>A plain-English task and an overhead image with numbered object tags go to a local VLM, distilled from larger models with LoRA, which picks the target, reference and relation. Up to 4 model providers must agree. Camera rays turn the tags into 3D targets, motion planning finds an obstacle-aware path, and NVIDIA Isaac Sim runs and checks it. On the real arm, a phone camera calibrated with ArUco markers mirrors the table into the simulation, the table is re-scanned before execution, and a serial bridge sends checked moves to the Dobot Magician.</desc>
-<defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#1f2933'/></marker></defs>
-<rect x='0.5' y='0.5' width='959' height='485' rx='10' fill='#fcfcfb' stroke='#e3e3e1'/>
-<text x='28' y='40' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='18' font-weight='600' fill='#0b0b0b'>Vision-Language-Action (VLA) pipeline: decide, check in simulation, run on the real arm</text>
-<text x='932' y='72' text-anchor='end' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' letter-spacing='1' fill='#8a939e'>1 · DECIDE</text>
-<text x='826' y='212' text-anchor='end' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' letter-spacing='1' fill='#8a939e'>2 · PLAN AND CHECK IN SIMULATION</text>
-<text x='932' y='352' text-anchor='end' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='11' font-weight='600' letter-spacing='1' fill='#8a939e'>3 · RUN ON THE REAL ARM</text>
-<rect x='30' y='82' width='200' height='80' rx='8' fill='#ffffff' stroke='#c9ced6' stroke-width='1.5'/>
-<text x='130.0' y='112' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#0b0b0b'>Task in plain English</text>
-<text x='130.0' y='132' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#52606d'>“place the green cube</text>
-<text x='130.0' y='148' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#52606d'>next to the cylinder”</text>
-<rect x='270' y='82' width='200' height='80' rx='8' fill='#ffffff' stroke='#c9ced6' stroke-width='1.5'/>
-<text x='370.0' y='112' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#0b0b0b'>Overhead camera image</text>
-<text x='370.0' y='132' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#52606d'>every object gets a</text>
-<text x='370.0' y='148' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#52606d'>numbered tag</text>
-<rect x='510' y='82' width='200' height='80' rx='8' fill='#e8f3f6' stroke='#0b6e8a' stroke-width='1.5'/>
-<text x='610.0' y='112' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#0b0b0b'>Local VLM</text>
-<text x='610.0' y='132' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#2f4b57'>distilled with LoRA, picks</text>
-<text x='610.0' y='148' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#2f4b57'>target, reference, relation</text>
-<rect x='750' y='82' width='180' height='80' rx='8' fill='#ffffff' stroke='#c9ced6' stroke-width='1.5'/>
-<text x='840.0' y='112' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#0b0b0b'>Consensus check</text>
-<text x='840.0' y='132' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#52606d'>up to 4 model providers</text>
-<text x='840.0' y='148' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#52606d'>must agree</text>
-<rect x='750' y='222' width='180' height='80' rx='8' fill='#ffffff' stroke='#c9ced6' stroke-width='1.5'/>
-<text x='840.0' y='256' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#0b0b0b'>Camera rays</text>
-<text x='840.0' y='276' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#52606d'>tags become 3D targets</text>
-<rect x='510' y='222' width='200' height='80' rx='8' fill='#ffffff' stroke='#c9ced6' stroke-width='1.5'/>
-<text x='610.0' y='252' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#0b0b0b'>Motion planning</text>
-<text x='610.0' y='272' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#52606d'>inverse kinematics +</text>
-<text x='610.0' y='288' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#52606d'>obstacle-aware route</text>
-<rect x='270' y='222' width='200' height='80' rx='8' fill='#e8f3f6' stroke='#0b6e8a' stroke-width='1.5'/>
-<text x='370.0' y='252' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#0b0b0b'>NVIDIA Isaac Sim</text>
-<text x='370.0' y='272' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#2f4b57'>simulated run +</text>
-<text x='370.0' y='288' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#2f4b57'>automatic result check</text>
-<rect x='30' y='362' width='200' height='80' rx='8' fill='#ffffff' stroke='#c9ced6' stroke-width='1.5'/>
-<text x='130.0' y='392' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#0b0b0b'>Phone camera + ArUco</text>
-<text x='130.0' y='412' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#52606d'>real table mapped to</text>
-<text x='130.0' y='428' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#52606d'>robot millimetres</text>
-<rect x='270' y='362' width='200' height='80' rx='8' fill='#ffffff' stroke='#c9ced6' stroke-width='1.5'/>
-<text x='370.0' y='396' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#0b0b0b'>Re-scan the table</text>
-<text x='370.0' y='416' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#52606d'>refuse if anything moved</text>
-<rect x='510' y='362' width='200' height='80' rx='8' fill='#ffffff' stroke='#c9ced6' stroke-width='1.5'/>
-<text x='610.0' y='396' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#0b0b0b'>Serial bridge</text>
-<text x='610.0' y='416' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#52606d'>checked moves + suction</text>
-<rect x='750' y='362' width='180' height='80' rx='8' fill='#1f2933' stroke='#1f2933' stroke-width='1.5'/>
-<text x='840.0' y='392' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='15' font-weight='600' fill='#ffffff'>Dobot Magician</text>
-<text x='840.0' y='412' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#c9d1d9'>replays the path that</text>
-<text x='840.0' y='428' text-anchor='middle' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='12.5' fill='#c9d1d9'>passed in simulation</text>
-<path d='M230,122 H268' fill='none' stroke='#1f2933' stroke-width='1.6' marker-end='url(#a)'/>
-<path d='M470,122 H508' fill='none' stroke='#1f2933' stroke-width='1.6' marker-end='url(#a)'/>
-<path d='M710,122 H748' fill='none' stroke='#1f2933' stroke-width='1.6' marker-end='url(#a)'/>
-<path d='M840,162 V220' fill='none' stroke='#1f2933' stroke-width='1.6' marker-end='url(#a)'/>
-<path d='M750,262 H712' fill='none' stroke='#1f2933' stroke-width='1.6' marker-end='url(#a)'/>
-<path d='M510,262 H472' fill='none' stroke='#1f2933' stroke-width='1.6' marker-end='url(#a)'/>
-<path d='M370,302 V360' fill='none' stroke='#1f2933' stroke-width='1.6' marker-end='url(#a)'/>
-<path d='M470,402 H508' fill='none' stroke='#1f2933' stroke-width='1.6' marker-end='url(#a)'/>
-<path d='M710,402 H748' fill='none' stroke='#1f2933' stroke-width='1.6' marker-end='url(#a)'/>
-<path d='M230,402 H268' fill='none' stroke='#1f2933' stroke-width='1.6' marker-end='url(#a)'/>
-<path d='M130,362 V192 H370 V164' fill='none' stroke='#1f2933' stroke-width='1.6' marker-end='url(#a)' stroke-dasharray="5 4"/>
-<text x='140' y='186' text-anchor='start' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='11.5' fill='#52606d'>real table mirrored into the scene</text>
-<text x='380' y='336' text-anchor='start' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size='11.5' fill='#52606d'>path passed</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 950" width="1240" height="950" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<title id="t">From a sentence to a checked move of the robot arm</title>
+<desc id="d">A typed task and a camera image with numbered tags go to a vision-language model, which names the object, the place and what to avoid. The answer is compared with the words of the task. Depth rays give 3D points, a planner finds a path around obstacles, and NVIDIA Isaac Sim runs and checks it. For the real arm, a phone camera mirrors the table into the simulation, the table is scanned again, and the checked path goes to the Dobot Magician over USB.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#111827"/></marker></defs>
+<rect width="1240" height="950" fill="#ffffff"/>
+<text x="24" y="40" font-size="24" font-weight="700" fill="#111827">From a sentence to a checked move of the robot arm</text>
+<text x="24" y="65" font-size="17" fill="#4b5563">The model only chooses objects. Geometry finds the points, and the simulation tests the path first</text>
+<rect x="8" y="78" width="1224" height="172" rx="10" fill="#fafcfd" stroke="#8bb8c4" stroke-width="1.4"/>
+<text x="22" y="101" font-size="17" font-weight="700" fill="#07485a">Decide</text>
+<rect x="326" y="304" width="906" height="178" rx="10" fill="#fafcfd" stroke="#8bb8c4" stroke-width="1.4"/>
+<text x="340" y="327" font-size="17" font-weight="700" fill="#07485a">Plan and test in simulation</text>
+<rect x="8" y="536" width="1224" height="176" rx="10" fill="#fafcfd" stroke="#8bb8c4" stroke-width="1.4"/>
+<text x="568" y="559" font-size="17" font-weight="700" fill="#07485a">Real table · interface to the arm</text>
+<polyline points="262,174 342,174" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="580,174 660,174" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="898,174 978,174" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="1097,236 1097,344" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="978,400 898,400" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="660,400 580,400" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="461,456 461,570" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="262,632 342,632" fill="none" stroke="#4b5563" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="580,632 660,632" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="898,632 978,632" fill="none" stroke="#111827" stroke-width="3" marker-end="url(#m)"/>
+<polyline points="143,576 143,280 461,280 461,230" fill="none" stroke="#4b5563" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M32 118H254Q262 118 262 126V222Q262 230 254 230H32Q24 230 24 222V126Q24 118 32 118Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4"/>
+<text x="38" y="148.26" font-size="20" font-weight="700" fill="#111827">Your task</text>
+<text x="38" y="170.04" font-size="16.5" fill="#4b5563">plain English</text>
+<text x="38" y="191.04" font-size="17" fill="#111827">“Put the green cube next to</text>
+<text x="38" y="212.04" font-size="17" fill="#111827">the cylinder”</text>
+<path d="M350 118H572Q580 118 580 126V222Q580 230 572 230H350Q342 230 342 222V126Q342 118 350 118Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4"/>
+<text x="356" y="148.26" font-size="20" font-weight="700" fill="#111827">Scene image</text>
+<text x="356" y="170.04" font-size="16.5" fill="#4b5563">Isaac Sim camera</text>
+<text x="356" y="191.04" font-size="17" fill="#111827">Gives every object a</text>
+<text x="356" y="212.04" font-size="17" fill="#111827">numbered tag</text>
+<path d="M676 108H882L898 124V224L882 240H676L660 224V124Z" fill="#e6f3f6" stroke="#0b6e87" stroke-width="3"/>
+<text x="674" y="135.74" font-size="22" font-weight="700" fill="#111827">Vision-language</text>
+<text x="674" y="161.74" font-size="22" font-weight="700" fill="#111827">model</text>
+<text x="674" y="184.04" font-size="16.5" fill="#4b5563">OpenAI-type API, Claude or</text>
+<text x="674" y="205.04" font-size="16.5" fill="#4b5563">a local model</text>
+<text x="674" y="226.04" font-size="17" fill="#111827">Names tags, no points</text>
+<text x="884" y="228" font-size="15" font-weight="700" fill="#0b6e87" text-anchor="end">AI</text>
+<circle cx="876" cy="110" r="13" fill="#111827" stroke="#ffffff" stroke-width="2"/><text x="876" y="115.5" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<path d="M1004 112H1190L1216 174.0L1190 236H1004L978 174.0Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4"/>
+<text x="1008" y="137.76" font-size="20" font-weight="700" fill="#111827">Fits the task?</text>
+<text x="1008" y="159.54" font-size="16.5" fill="#4b5563">Python</text>
+<text x="1008" y="180.54" font-size="17" fill="#111827">Compares it with your</text>
+<text x="1008" y="201.54" font-size="17" fill="#111827">words or a second</text>
+<text x="1008" y="222.54" font-size="17" fill="#111827">model</text>
+<path d="M986 344H1208Q1216 344 1216 352V448Q1216 456 1208 456H986Q978 456 978 448V352Q978 344 986 344Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4"/>
+<text x="992" y="384.76" font-size="20" font-weight="700" fill="#111827">Depth rays</text>
+<text x="992" y="406.54" font-size="16.5" fill="#4b5563">camera model, PhysX</text>
+<text x="992" y="427.54" font-size="17" fill="#111827">Turn tags into 3D points</text>
+<path d="M668 338H890Q898 338 898 346V454Q898 462 890 462H668Q660 462 660 454V346Q660 338 668 338Z" fill="#e6f3f6" stroke="#0b6e87" stroke-width="3"/>
+<text x="674" y="374.74" font-size="22" font-weight="700" fill="#111827">Path planner</text>
+<text x="674" y="397.04" font-size="16.5" fill="#4b5563">inverse kinematics, polar grid</text>
+<text x="674" y="418.04" font-size="17" fill="#111827">Finds a way around every</text>
+<text x="674" y="439.04" font-size="17" fill="#111827">obstacle</text>
+<path d="M350 344H572Q580 344 580 352V448Q580 456 572 456H350Q342 456 342 448V352Q342 344 350 344Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4"/>
+<text x="356" y="374.26" font-size="20" font-weight="700" fill="#111827">Simulated run</text>
+<text x="356" y="396.04" font-size="16.5" fill="#4b5563">NVIDIA Isaac Sim 6.0</text>
+<text x="356" y="417.04" font-size="17" fill="#111827">Moves, then checks where</text>
+<text x="356" y="438.04" font-size="17" fill="#111827">the object is</text>
+<circle cx="558" cy="346" r="13" fill="#111827" stroke="#ffffff" stroke-width="2"/><text x="558" y="351.5" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<path d="M32 576H254Q262 576 262 584V680Q262 688 254 688H32Q24 688 24 680V584Q24 576 32 576Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4"/>
+<text x="38" y="606.26" font-size="20" font-weight="700" fill="#111827">Phone camera</text>
+<text x="38" y="628.04" font-size="16.5" fill="#4b5563">OpenCV, ArUco markers</text>
+<text x="38" y="649.04" font-size="17" fill="#111827">Finds objects in robot</text>
+<text x="38" y="670.04" font-size="17" fill="#111827">millimetres</text>
+<path d="M368 570H554L580 632.0L554 694H368L342 632.0Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4"/>
+<text x="372" y="594.26" font-size="20" font-weight="700" fill="#111827">Nothing</text>
+<text x="372" y="618.26" font-size="20" font-weight="700" fill="#111827">moved?</text>
+<text x="372" y="640.04" font-size="16.5" fill="#4b5563">second photo</text>
+<text x="372" y="661.04" font-size="17" fill="#111827">Refuses if the table</text>
+<text x="372" y="682.04" font-size="17" fill="#111827">changed</text>
+<circle cx="558" cy="572" r="13" fill="#111827" stroke="#ffffff" stroke-width="2"/><text x="558" y="577.5" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<path d="M668 576H890Q898 576 898 584V680Q898 688 890 688H668Q660 688 660 680V584Q660 576 668 576Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4"/>
+<text x="674" y="616.76" font-size="20" font-weight="700" fill="#111827">Robot bridge</text>
+<text x="674" y="638.54" font-size="16.5" fill="#4b5563">Python</text>
+<text x="674" y="659.54" font-size="17" fill="#111827">Queues moves and suction</text>
+<circle cx="876" cy="578" r="13" fill="#111827" stroke="#ffffff" stroke-width="2"/><text x="876" y="583.5" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<path d="M986 576H1208Q1216 576 1216 584V680Q1216 688 1208 688H986Q978 688 978 680V584Q978 576 986 576Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="992" y="616.76" font-size="20" font-weight="700" fill="#111827">Dobot Magician</text>
+<text x="992" y="638.54" font-size="16.5" fill="#4b5563">robot arm, suction cup</text>
+<text x="992" y="659.54" font-size="17" fill="#111827">Repeats the tested path</text>
+<text x="302" y="163" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">1. words</text>
+<text x="620" y="163" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">2. image</text>
+<text x="938" y="163" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">3. tags</text>
+<text x="1110" y="284" font-size="17" font-weight="700" fill="#111827">4. choice</text>
+<text x="938" y="389" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">5. points</text>
+<text x="620" y="389" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">6. path</text>
+<text x="474" y="515" font-size="17" font-weight="700" fill="#111827">7. tested path</text>
+<text x="302" y="621" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">photo</text>
+<text x="620" y="621" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">8. go</text>
+<text x="938" y="621" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">9. moves</text>
+<text x="938" y="654" font-size="16" fill="#4b5563" text-anchor="middle">USB</text>
+<text x="302" y="271" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">real table, mirrored into the scene</text>
+<rect x="24" y="732" width="26" height="18" rx="3" fill="#e6f3f6" stroke="#0b6e87" stroke-width="3"/>
+<text x="58" y="746" font-size="16.5" fill="#4b5563">Coloured border: core component</text>
+<path d="M336.73429687500004 732H350.73429687500004L356.73429687500004 738V744L350.73429687500004 750H336.73429687500004L330.73429687500004 744V738Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4"/>
+<text x="364.734" y="746" font-size="16.5" fill="#4b5563">AI model</text>
+<path d="M462.85 732H474.85L481.85 741L474.85 750H462.85L455.85 741Z" fill="#f5f6f8" stroke="#6b7280" stroke-width="1.4"/>
+<text x="489.85" y="746" font-size="16.5" fill="#4b5563">Check</text>
+<rect x="562.619765625" y="733" width="26" height="16" rx="3" fill="#fff" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="596.62" y="746" font-size="16.5" fill="#4b5563">Dashed: made by others</text>
+<circle cx="815.3911328125" cy="741" r="11" fill="#111827"/><text x="815.391" y="746" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="836.391" y="746" font-size="16.5" fill="#4b5563">Scaling bottleneck, explained below</text>
+<path d="M24 769H50" stroke="#111827" stroke-width="3"/>
+<text x="58" y="774" font-size="16.5" fill="#4b5563">Thick line: main path</text>
+<circle cx="37" cy="803" r="11" fill="#111827"/><text x="37" y="808" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="58" y="808" font-size="17" fill="#111827">Safety: must not depend on the network. Speed limits, reach limits and the emergency stop would stay on each arm’s own controller.</text>
+<circle cx="37" cy="833" r="11" fill="#111827"/><text x="37" y="838" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="58" y="838" font-size="17" fill="#111827">Model answer: one task at a time. Would move to shared model servers that answer several arms in batches.</text>
+<circle cx="37" cy="863" r="11" fill="#111827"/><text x="37" y="868" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="58" y="868" font-size="17" fill="#111827">Simulator check: every path runs in Isaac Sim first, one scene at a time. Would run many scenes in parallel, after a quick geometry check.</text>
+<circle cx="37" cy="893" r="11" fill="#111827"/><text x="37" y="898" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="58" y="898" font-size="17" fill="#111827">Old pictures: the arm does not start if the table changed since the plan. With shared views, every scan would also need a time.</text>
+<text x="24" y="928" font-size="16.5" fill="#4b5563">Scaling exercise: design review for many arms. Nothing marked “would” is built.</text>
 </svg>
